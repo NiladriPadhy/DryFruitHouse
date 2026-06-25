@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens — Premium Dry Fruits Marketing Website
+  Warm, natural, luxury palette. Tokens are registered with Tailwind v4 `@theme`
+  so they generate utilities (bg-cream, text-espresso, font-display, etc.).
+  Contrast checked for WCAG 2.1 AA on the cream base.
+*/
+@theme {
+  /* Neutrals / surfaces */
+  --color-cream: #faf6ef; /* page base */
+  --color-sand: #f3e9d8; /* almond cream surface */
+  --color-clay: #e7d6bd; /* warm border / muted surface */
+
+  /* Browns (text + deep surfaces) */
+  --color-walnut: #4a3526; /* secondary text / headings on light */
+  --color-espresso: #3a2718; /* primary surface dark */
+  --color-bark: #241710; /* primary body text (AA on cream) */
+
+  /* Greens (natural accent) */
+  --color-pistachio: #6e7f4e;
+  --color-olive: #4f5733; /* AA on cream for text */
+
+  /* Premium accent */
+  --color-gold: #b88a2a; /* large text / borders / icons */
+  --color-amber: #8a5a16; /* AA on cream for small accent text */
+
+  /* Fonts (bound to next/font CSS variables in layout) */
+  --font-display: var(--font-display-src), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-body-src), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion tokens */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radix accordion open/close animations */
+  --animate-accordion-down: accordion-down 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Base layer */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-bark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-espresso);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Visible, premium focus state for keyboard users (Principle V). */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Respect reduced-motion globally (Principle V / FR-028). */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  /* Subtle text-shadow helper for legibility of text over hero imagery. */
+  .text-shadow-soft {
+    text-shadow: 0 1px 24px rgba(36, 23, 16, 0.45);
+  }
+
+  /* Consistent section rhythm. */
+  .section-py {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+}
